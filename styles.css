@@ -4,15 +4,15 @@
   --surface: rgba(22, 28, 45, 0.4);
   --surface-hover: rgba(22, 28, 45, 0.6);
   --border: rgba(255, 255, 255, 0.08);
-  --border-focus: rgba(6, 182, 212, 0.5);
+  --border-focus: rgba(13, 248, 255, 0.5);
   --fg: #f3f4f6;
   --muted: #9ca3af;
 
-  --accent: #06b6d4;
-  --accent-hover: #0891b2;
-  --accent-glow: rgba(6, 182, 212, 0.25);
+  --accent: #0df8ff;
+  --accent-hover: #05a9ff;
+  --accent-glow: rgba(13, 248, 255, 0.25);
   
-  --success: #10b981;
+  --success: #0dffb4;
   --warning: #f59e0b;
 
   --font-heading: 'Outfit', sans-serif;
@@ -48,7 +48,7 @@ body {
   width: 100%;
   height: 100%;
   background: 
-    radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 10% 20%, rgba(13, 248, 255, 0.12) 0%, transparent 40%),
     radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 45%);
   z-index: -1;
   pointer-events: none;
@@ -326,7 +326,7 @@ td {
 
 .format-badge.word { color: #2563eb; border-color: #2563eb; background: rgba(37, 99, 235, 0.1); }
 .format-badge.ppt { color: #ea580c; border-color: #ea580c; background: rgba(234, 88, 12, 0.1); }
-.format-badge.audio { color: #10b981; border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
+.format-badge.audio { color: #0dffb4; border-color: #0dffb4; background: rgba(13, 255, 180, 0.1); }
 .format-badge.ipynb { color: #f59e0b; border-color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
 
 .export-card h4 {
@@ -428,8 +428,8 @@ td {
   margin-bottom: 1.5rem;
   font-size: 0.88rem;
   line-height: 1.5;
-  background: rgba(6, 182, 212, 0.08);
-  border-color: rgba(6, 182, 212, 0.35);
+  background: rgba(13, 248, 255, 0.08);
+  border-color: rgba(13, 248, 255, 0.35);
 }
 
 .notice.warn {
@@ -450,3 +450,6 @@ td {
 .tracker-item.skipped .tracker-dot {
   background: var(--warning);
 }
+
+/* Readability: dark ink on the bright accent fill. */
+.btn-primary { color: #001318; }
