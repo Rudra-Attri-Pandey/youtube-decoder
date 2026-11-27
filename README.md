@@ -1,5 +1,9 @@
 # YouTube Video Decoder (real backend)
 
+> **[Open the live app ->](https://youtube-decoder.vercel.app)**
+>
+> Free to use, no signup. This repo is the source; the deployment runs on Vercel's free tier.
+
 Paste a YouTube URL → the server fetches its **real captions**, optionally
 asks an LLM for **5 timestamped insights**, and the browser exports the real
 data as **CSV / TXT / Markdown / JSON** (plus copy-to-clipboard).
