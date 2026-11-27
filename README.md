@@ -1,6 +1,6 @@
 # YouTube Video Decoder (real backend)
 
-> **[Open the live app ->](https://youtube-decoder.vercel.app)**
+> **[Open the live app →](https://youtube-decoder.vercel.app)**
 >
 > Free to use, no signup. This repo is the source; the deployment runs on Vercel's free tier.
 
