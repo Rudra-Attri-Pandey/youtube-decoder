@@ -1,6 +1,6 @@
 # YouTube Video Decoder (real backend)
 
-**Transform available YouTube transcripts into structured, timestamped insights with seamless CSV, Markdown, and JSON exports.**
+**YouTube transcript extraction and AI-assisted content analysis with structured insights and CSV, Markdown, and JSON exports.**
 
 > **[Open the live app →](https://youtube-decoder.vercel.app)**
 >
