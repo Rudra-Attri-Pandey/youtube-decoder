@@ -1,5 +1,7 @@
 # YouTube Video Decoder (real backend)
 
+**Transform available YouTube transcripts into structured, timestamped insights with seamless CSV, Markdown, and JSON exports.**
+
 > **[Open the live app →](https://youtube-decoder.vercel.app)**
 >
 > Free to use, no signup. This repo is the source; the deployment runs on Vercel's free tier.
