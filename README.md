@@ -1,5 +1,7 @@
 # YouTube Video Decoder (real backend)
 
+[![CI](https://github.com/Rudra-Attri-Pandey/youtube-decoder/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rudra-Attri-Pandey/youtube-decoder/actions/workflows/ci.yml)
+
 **YouTube transcript extraction and AI-assisted content analysis with structured insights and CSV, Markdown, and JSON exports.**
 
 > **[Open the live app →](https://youtube-decoder.vercel.app)**
