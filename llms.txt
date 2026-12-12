@@ -1,0 +1,26 @@
+# YouTube Decoder
+
+> YouTube Decoder is an Express web app (ISC) that takes a YouTube URL, fetches the real captions through a Python helper, and optionally asks Gemini or an OmniRoute-compatible LLM for timestamped insights. Without an AI key it runs in transcript-only mode and never invents rows. Exports are CSV, TXT, Markdown and JSON from real data. It is stateless.
+
+Run locally with Node 22: `npm install`, then `npm start`, and open
+http://localhost:3010. Real captions need Python with
+`youtube-transcript-api` and/or `yt-dlp`. Verify with
+`node --test test/api.test.cjs`; there is no `npm test` script yet.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/README.md): run steps, API, environment and the honest capability list
+- [SKILL.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/SKILL.md): capabilities, modes, prerequisites and invocation
+- [AGENTS.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/AGENTS.md): repo rules, layout and commands for coding agents
+- [ROOM.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/ROOM.md): shared board - current state, open tasks, claim protocol
+- [CONTRIBUTING.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/CONTRIBUTING.md): contribution and PR expectations
+- [SECURITY.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/SECURITY.md): vulnerability reporting and data rules
+- [RELEASING.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/RELEASING.md): release readiness checklist
+- [CHANGELOG.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/CHANGELOG.md): unreleased changes and known limitations
+- [API regression test](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/test/api.test.cjs): the current test suite
+
+## Optional
+
+- [CLAUDE.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/CLAUDE.md): Claude Code entry point
+- [GEMINI.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/GEMINI.md): Gemini CLI and Antigravity entry point
+- [License](https://raw.githubusercontent.com/Rudra-Attri-Pandey/youtube-decoder/main/LICENSE): ISC
