@@ -65,10 +65,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let res;
     try {
+      const captionFile = document.getElementById('captions-vtt').files[0];
+      if (captionFile && captionFile.size > 65536) {
+        setBusy(false);
+        setStep(stepTranscript, '');
+        renderError('Choose a WebVTT file no larger than 64 KB.');
+        showNotice('Choose a WebVTT file no larger than 64 KB.', 'error');
+        return;
+      }
+      const captionsVtt = captionFile ? await captionFile.text() : undefined;
       res = await fetch('/api/decode', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: urlVal }),
+        body: JSON.stringify({ url: urlVal, captionsVtt }),
       });
     } catch {
       setBusy(false);
