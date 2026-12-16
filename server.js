@@ -60,7 +60,7 @@ app.use(cors({
     return cb(new Error('CORS origin not allowed'));
   },
 }));
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: '96kb' }));
 app.use('/api/', rateLimit({ windowMs: 15 * 60 * 1000, max: 60, standardHeaders: 'draft-7' }));
 
 // Sensitive-file guard: never expose secrets, DBs, or server internals.
@@ -150,7 +150,7 @@ function fetchTranscriptPython(videoId) {
   });
 }
 
-function parseVtt(vtt) {
+function parseVtt(vtt, preserveCueTiming = false) {
   const segs = [];
   const blocks = vtt.replace(/\r/g, '').split(/\n\s*\n/);
   const ts = /(\d+:)?(\d+):(\d+)\.(\d+)\s*-->\s*(\d+:)?(\d+):(\d+)\.(\d+)/;
@@ -165,9 +165,19 @@ function parseVtt(vtt) {
       .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')
       .replace(/\s+/g, ' ').trim();
     if (!text) continue;
+    const start = toSec(m[1], m[2], m[3]);
+    if (preserveCueTiming) {
+      const exactStart = start + Number(`0.${m[4]}`);
+      const exactEnd = toSec(m[5], m[6], m[7]) + Number(`0.${m[8]}`);
+      if (Number.isFinite(exactStart) && Number.isFinite(exactEnd) && exactEnd > exactStart) {
+        segs.push({ start: exactStart, dur: exactEnd - exactStart, text });
+      }
+      continue;
+    }
     if (segs.length && segs[segs.length - 1].text === text) continue; // dedupe repeats
-    segs.push({ start: toSec(m[1], m[2], m[3]), dur: 0, text });
+    segs.push({ start, dur: 0, text });
   }
+  if (preserveCueTiming) return segs.sort((a, b) => a.start - b.start);
   for (let i = 0; i < segs.length; i++) {
     segs[i].dur = i + 1 < segs.length
       ? Math.max(1, Math.round((segs[i + 1].start - segs[i].start) * 10) / 10) : 4;
@@ -335,7 +345,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.post('/api/decode', async (req, res) => {
-  const { url } = req.body || {};
+  const { url, captionsVtt } = req.body || {};
   if (typeof url !== 'string' || !url.trim()) {
     return res.status(400).json({ error: 'Missing "url" string in request body.' });
   }
@@ -349,7 +359,17 @@ app.post('/api/decode', async (req, res) => {
     });
   }
 
-  let tr = await fetchTranscriptPython(videoId);
+  const uploaded = captionsVtt !== undefined;
+  if (uploaded && (typeof captionsVtt !== 'string' || Buffer.byteLength(captionsVtt, 'utf8') > 65536)) {
+    return res.status(400).json({ error: 'Provide a WebVTT caption file no larger than 64 KB.' });
+  }
+  const suppliedSegments = uploaded && /^\uFEFF?WEBVTT(?:[ \t][^\r\n]*)?\r?\n/.test(captionsVtt)
+    ? parseVtt(captionsVtt, true).slice(0, 2000)
+    : [];
+  if (uploaded && !suppliedSegments.length) {
+    return res.status(422).json({ error: 'The WebVTT file has no readable caption cues.' });
+  }
+  let tr = uploaded ? { ok: true, via: 'uploaded-webvtt', segments: suppliedSegments } : await fetchTranscriptPython(videoId);
   let via = tr.via;
   if (!tr.ok) {
     const fb = await fetchTranscriptYtDlp(videoId);
@@ -357,15 +377,15 @@ app.post('/api/decode', async (req, res) => {
   }
   if (!tr.ok || !tr.segments || !tr.segments.length) {
     return res.status(422).json({
-      error: 'No transcript or captions found for this video. The video may have captions disabled, be private/age-restricted, or be unavailable. No insights were generated.',
+      error: 'No transcript or captions found for this video. The video may have captions disabled, be private/age-restricted, or be unavailable. No insights were generated. Try a WebVTT file if you have one.',
       videoId,
     });
   }
   const segments = tr.segments.slice(0, 2000);
-  const [title] = await Promise.all([fetchTitle(videoId)]);
+  const title = uploaded ? 'Uploaded WebVTT captions' : await fetchTitle(videoId);
 
   // AI insights only when a key is configured; otherwise honest transcript mode.
-  if (AI_MODE) {
+  if (AI_MODE && !uploaded) {
     try {
       const insights = GEMINI_KEY ? await callGemini(segments) : await callOmniRoute(segments);
       return res.json({
@@ -386,7 +406,7 @@ app.post('/api/decode', async (req, res) => {
     videoId, title, mode: 'transcript-only', ai: false, simulated: false,
     transcriptVia: via, segmentCount: segments.length, segments,
     insights: extractiveInsights(segments),
-    notice: 'Transcript only — add GEMINI_API_KEY or OMNIROUTE_API_KEY for AI insights.',
+    notice: uploaded ? 'Using your WebVTT captions.' : 'Transcript only — add GEMINI_API_KEY or OMNIROUTE_API_KEY for AI insights.',
   });
 });
 
