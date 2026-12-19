@@ -77,3 +77,20 @@ Optional AI insights — copy `.env.example` to `.env` and set one:
 - ✅ Helmet, CORS allowlist, rate limiting, `.env`/`*.db` file guard
 - ❌ No DOCX / PPTX / MP3 / IPYNB generation (removed — they were fake plaintext)
 - ❌ No insights for videos without captions (returns 422 instead of inventing)
+
+---
+
+## Launch readiness check (18 Dec 2026)
+
+- **Live app:** https://youtube-decoder.vercel.app
+- **Source:** https://github.com/Rudra-Attri-Pandey/youtube-decoder
+- **Screenshots:** ![Dashboard](docs/screenshots/dashboard.png)
+
+  _Genuine capture of this app running against synthetic data during the launch audit on 18 Dec 2026; not a mockup. Promotional graphics are stored separately and labeled as promotional._
+- **Tests:** `npm install` then `node --test test/api.test.cjs`. The same command runs in CI on every push.
+- **Deployment status:** the CORS/auth remediation in this branch is **not yet deployed to production**. Local and CI results are local evidence only; hosted verification is pending a redeploy.
+
+- **Verified locally:** keyless transcript-only decode (`POST /api/decode`) returned real transcript segments and insights for a public YouTube URL; export generation works; synthetic-data UI flow captured end to end.
+- **Requires key:** AI mode is only active when `GEMINI_API_KEY` (or `OMNIROUTE_API_KEY`) is set; keyless mode is deterministic and does not fabricate AI output.
+- **Known limitations:** the hosted `/api/decode` returned `422 "No transcript or captions found"` for URLs that succeed locally through `transcript_helper.py`; this production discrepancy is under investigation after redeploy.
+- **Fixed in this change:** mobile horizontal overflow at 360/390/768 px across dashboard and results states (grid items constrained, tracker text wraps; regression test added). Hosted verification is pending redeploy.

@@ -161,6 +161,10 @@ body {
   align-items: start;
 }
 
+.dashboard-grid > * {
+  min-width: 0;
+}
+
 @media (max-width: 900px) {
   .dashboard-grid {
     grid-template-columns: 1fr;
@@ -211,6 +215,8 @@ body {
 .tracker-text {
   font-size: 0.95rem;
   font-weight: 500;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 @keyframes pulseDot {
