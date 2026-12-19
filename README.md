@@ -92,4 +92,5 @@ Optional AI insights — copy `.env.example` to `.env` and set one:
 
 - **Verified locally:** keyless transcript-only decode (`POST /api/decode`) returned real transcript segments and insights for a public YouTube URL; export generation works; synthetic-data UI flow captured end to end.
 - **Requires key:** AI mode is only active when `GEMINI_API_KEY` (or `OMNIROUTE_API_KEY`) is set; keyless mode is deterministic and does not fabricate AI output.
-- **Known limitations:** the hosted `/api/decode` returned `422 "No transcript or captions found"` for URLs that succeed locally through `transcript_helper.py`; this production discrepancy is under investigation after redeploy. Mobile overflow at 390 px was observed (under remediation). Hosted verification is pending redeploy.
+- **Known limitations:** the hosted `/api/decode` returned `422 "No transcript or captions found"` for URLs that succeed locally through `transcript_helper.py`; this production discrepancy is under investigation after redeploy.
+- **Fixed in this change:** mobile horizontal overflow at 360/390/768 px across dashboard and results states (grid items constrained, tracker text wraps; regression test added). Hosted verification is pending redeploy.
